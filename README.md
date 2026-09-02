@@ -1,126 +1,68 @@
-# Nova — Rule-Based AI Chatbot 🤖
+# Credit Card Fraud Detection Using Machine Learning
 
-## DecodeLabs Artificial Intelligence — Project 1
+A beginner-friendly supervised-learning project aligned with AI Project 2:
+- Load and understand a dataset
+- Split data into training and testing sets
+- Apply a classification algorithm
+- Train, test, validate, and evaluate the model
 
-### Project Goal
-The goal of this project is to create a simple **rule-based AI chatbot** that responds to predefined user inputs.
+## Project
+Predict whether a credit-card transaction is:
+- 0 = Genuine
+- 1 = Fraudulent
 
-This implementation follows the project requirements:
-- Handles greetings.
-- Handles exit commands.
-- Uses `if-elif-else` decision logic.
-- Runs in a continuous loop.
-- Demonstrates basic AI decision-making and control flow.
+## Dataset
+This project uses a synthetic transaction dataset generated locally by `generate_dataset.py`.
+This avoids requiring an external download and makes the project reproducible.
 
 ## Features
+- amount
+- transaction_hour
+- distance_from_home_km
+- distance_from_last_transaction_km
+- online_transaction
+- international_transaction
+- merchant_risk_score
+- card_present
+- transaction_velocity
+- account_age_days
 
-Nova can:
-- Respond to greetings such as `hi`, `hello`, and `hey`.
-- Answer `how are you`.
-- Tell its name.
-- Explain what it can do.
-- Show the current date.
-- Show the current time.
-- Display a help menu.
-- Respond to thanks.
-- Exit cleanly using `bye`, `exit`, or `quit`.
-- Handle empty input and unknown input without crashing.
-- Handle `Ctrl+C` / end-of-input gracefully.
+Target:
+- fraud
 
-## Requirements
+## Algorithms
+The main model is Random Forest, a strong classification algorithm for tabular data.
+The project also includes Logistic Regression as a simple baseline.
 
-- Python 3.x
-- No external Python packages are required.
+## Run
 
-## Project Structure
-
-```text
-AI_Chatbot_Project/
-├── chatbot.py
-└── README.md
-```
-
-## How to Run
-
-Open a terminal in the project folder and run:
-
+### 1. Install dependencies
 ```bash
-python chatbot.py
+pip install -r requirements.txt
 ```
 
-If your system uses `python3`, run:
-
+### 2. Generate the dataset
 ```bash
-python3 chatbot.py
+python generate_dataset.py
 ```
 
-## Example Run
-
-```text
-====================================================
-              NOVA - AI CHATBOT 🤖
-====================================================
-Rule-Based AI | DecodeLabs Project 1
-Type 'help' for commands or 'bye' to exit.
-
-You: hello
-Nova: Hello! I am Nova. How can I help you?
-
-You: what is your name
-Nova: My name is Nova. I am a Rule-Based AI Chatbot.
-
-You: what can you do
-Nova: I can answer predefined questions, show the date/time, and handle basic conversation.
-
-You: time
-Nova: The current time is 01:30:20 PM.
-
-You: bye
-Nova: Goodbye! Thanks for chatting with me.
+### 3. Train and evaluate
+```bash
+python train.py
 ```
 
-## How It Works
-
-1. The program starts the chatbot.
-2. A `while` loop continuously accepts user input.
-3. The input is converted to lowercase so that `Hello`, `HELLO`, and `hello` can be handled consistently.
-4. `if`, `elif`, and `else` rules compare the input with predefined patterns.
-5. A matching response is displayed.
-6. The loop continues until the user enters an exit command.
-
-## Main Concepts Demonstrated
-
-- Input and output
-- Variables
-- Functions
-- `if-elif-else` statements
-- `while` loop
-- String processing
-- Exception handling
-- Basic rule-based AI
-- Decision-making logic
-
-## Why This Is Rule-Based AI
-
-Nova does not learn from data. It follows explicit rules written by the programmer. For example:
-
-```python
-if text in {"hi", "hello", "hey"}:
-    return "Hello!"
+### 4. Predict a new transaction
+```bash
+python predict.py
 ```
 
-This is the core idea of a rule-based chatbot: **input → predefined rule → response**.
+The training script creates:
+- models/random_forest.joblib
+- models/scaler.joblib
+- reports/metrics.json
+- reports/confusion_matrix.png
+- reports/feature_importance.png
 
-## Future Improvements
-
-Possible extensions include:
-- Add more rules and conversation topics.
-- Store responses in dictionaries or files.
-- Add a graphical user interface.
-- Add conversation history.
-- Add natural-language processing in a later project.
-
-## Author
-
-**Artificial Intelligence — Project 1**  
-**Rule-Based AI Chatbot**
+## Important
+This is an educational demonstration, not a real banking/fraud-prevention system.
+Synthetic data is used, so reported accuracy should not be treated as real-world performance.
